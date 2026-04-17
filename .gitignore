@@ -1,0 +1,22 @@
+# Виртуальное окружение
+venv/
+.venv/
+.env
+
+# Кеши Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Allure
+allure_results/
+
+# Редакторы
+.vscode/
+.idea/
+
+# Системные файлы
+.DS_Store
+Thumbs.db
