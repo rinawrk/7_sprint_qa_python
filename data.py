@@ -1,0 +1,28 @@
+# Заготовка тела запроса для создания заказа.
+# Поле color будет подставляться в тесте отдельно.
+ORDER_PAYLOAD = {
+    "firstName": "Иван",
+    "lastName": "Иванов",
+    "address": "Москва, ул. Пушкина, 1",
+    "metroStation": 4,
+    "phone": "+79999999999",
+    "rentTime": 5,
+    "deliveryDate": "2026-05-01",
+    "comment": "Тестовый заказ"
+}
+
+# Значения поля color для параметризации в тесте на создание заказа.
+ORDER_COLORS = [
+    ["BLACK"],
+    ["GREY"],
+    ["BLACK", "GREY"],
+    []
+]
+
+# Сообщения об ошибках для ручки создания курьера
+CREATE_COURIER_EMPTY_FIELDS_MESSAGE = "Недостаточно данных для создания учетной записи"
+CREATE_COURIER_DUPLICATE_MESSAGE = "Этот логин уже используется"
+
+# Сообщения об ошибках для ручки логина курьера
+LOGIN_COURIER_EMPTY_FIELDS_MESSAGE = "Недостаточно данных для входа"
+LOGIN_COURIER_NOT_FOUND_MESSAGE = "Учетная запись не найдена"
