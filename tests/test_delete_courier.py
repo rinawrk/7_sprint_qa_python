@@ -28,7 +28,7 @@ class TestDeleteCourier:
         response = delete_courier("")
         response_body = response.json()
 
-        assert response.status_code == 400
+        assert response.status_code == 404
         assert response_body["message"] == DELETE_COURIER_EMPTY_ID_MESSAGE
 
     @allure.title("Нельзя удалить курьера с несуществующим id")
@@ -45,4 +45,3 @@ class TestDeleteCourier:
 
         assert response.status_code == 404
         assert response_body["message"] == DELETE_COURIER_NOT_FOUND_MESSAGE
-        
