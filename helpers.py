@@ -2,6 +2,10 @@ from faker import Faker
 
 from api_requests import login_courier, delete_courier
 
+# Дополнительно:
+from api_requests import create_order, get_order_by_track
+from data import ORDER_PAYLOAD
+
 
 fake_en = Faker("en_US")
 fake_ru = Faker("ru_RU")
