@@ -43,3 +43,18 @@ def cleanup_courier(courier_data):
 
     if courier_id:
         delete_courier(courier_id)
+
+# ===== Дополнительно =====
+
+def create_order_and_get_id():
+    # Создаёт заказ и получает его id через track для тестов ручки принятия заказа
+    order_data = ORDER_PAYLOAD.copy()
+    order_data["color"] = ["BLACK"]
+
+    create_response = create_order(order_data)
+    track = create_response.json()["track"]
+
+    order_response = get_order_by_track(track)
+    order_id = order_response.json()["order"]["id"]
+
+    return order_id
