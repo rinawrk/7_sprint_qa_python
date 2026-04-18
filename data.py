@@ -35,5 +35,6 @@ DELETE_COURIER_NOT_FOUND_MESSAGE = "Курьера с таким id нет."
 
 # Сообщения об ошибках для ручки принятия заказа
 ACCEPT_ORDER_EMPTY_DATA_MESSAGE = "Недостаточно данных для поиска"
+ACCEPT_ORDER_EMPTY_ORDER_ID_MESSAGE = "Not Found."
 ACCEPT_ORDER_NOT_FOUND_MESSAGE = "Заказа с таким id не существует"
 ACCEPT_ORDER_COURIER_NOT_FOUND_MESSAGE = "Курьера с таким id не существует"
