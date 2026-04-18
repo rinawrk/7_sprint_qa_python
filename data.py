@@ -38,3 +38,7 @@ ACCEPT_ORDER_EMPTY_DATA_MESSAGE = "Недостаточно данных для 
 ACCEPT_ORDER_EMPTY_ORDER_ID_MESSAGE = "Not Found."
 ACCEPT_ORDER_NOT_FOUND_MESSAGE = "Заказа с таким id не существует"
 ACCEPT_ORDER_COURIER_NOT_FOUND_MESSAGE = "Курьера с таким id не существует"
+
+# Сообщения об ошибках для ручки получения заказа по номеру
+GET_ORDER_EMPTY_TRACK_MESSAGE = "Недостаточно данных для поиска"
+GET_ORDER_NOT_FOUND_MESSAGE = "Заказ не найден"
