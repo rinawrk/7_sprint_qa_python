@@ -29,6 +29,11 @@ LOGIN_COURIER_NOT_FOUND_MESSAGE = "Учетная запись не найден
 
 # ===== Дополнительно =====
 
-# Сообщения об ошибках для ручки удаления курьера
+# Фактические сообщения об ошибках для ручки удаления курьера
 DELETE_COURIER_EMPTY_ID_MESSAGE = "Not Found."
 DELETE_COURIER_NOT_FOUND_MESSAGE = "Курьера с таким id нет."
+
+# Сообщения об ошибках для ручки принятия заказа
+ACCEPT_ORDER_EMPTY_DATA_MESSAGE = "Недостаточно данных для поиска"
+ACCEPT_ORDER_NOT_FOUND_MESSAGE = "Заказа с таким id не существует"
+ACCEPT_ORDER_COURIER_NOT_FOUND_MESSAGE = "Курьера с таким id не существует"
