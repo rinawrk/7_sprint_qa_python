@@ -26,3 +26,9 @@ CREATE_COURIER_DUPLICATE_MESSAGE = "Этот логин уже использу�
 # Сообщения об ошибках для ручки логина курьера
 LOGIN_COURIER_EMPTY_FIELDS_MESSAGE = "Недостаточно данных для входа"
 LOGIN_COURIER_NOT_FOUND_MESSAGE = "Учетная запись не найдена"
+
+# ===== Дополнительно =====
+
+# Сообщения об ошибках для ручки удаления курьера
+DELETE_COURIER_EMPTY_ID_MESSAGE = "Недостаточно данных для удаления курьера"
+DELETE_COURIER_NOT_FOUND_MESSAGE = "Курьера с таким id нет"
