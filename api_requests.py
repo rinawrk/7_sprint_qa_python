@@ -11,15 +11,15 @@ from urls import (
 
 
 @allure.step("Отправить запрос на создание курьера")
-def create_courier(payload):
+def create_courier(courier_data):
     # Создаёт нового курьера
-    return requests.post(CREATE_COURIER_URL, json=payload)
+    return requests.post(CREATE_COURIER_URL, json=courier_data)
 
 
 @allure.step("Отправить запрос на логин курьера")
-def login_courier(payload):
+def login_courier(login_data):
     # Авторизует курьера
-    return requests.post(LOGIN_COURIER_URL, json=payload)
+    return requests.post(LOGIN_COURIER_URL, json=login_data)
 
 
 @allure.step("Отправить запрос на удаление курьера")
@@ -29,9 +29,9 @@ def delete_courier(courier_id):
 
 
 @allure.step("Отправить запрос на создание заказа")
-def create_order(payload):
+def create_order(order_data):
     # Создаёт новый заказ
-    return requests.post(CREATE_ORDER_URL, json=payload)
+    return requests.post(CREATE_ORDER_URL, json=order_data)
 
 
 @allure.step("Отправить запрос на получение списка заказов")
