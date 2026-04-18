@@ -21,7 +21,7 @@ ORDER_COLORS = [
 
 # Сообщения об ошибках для ручки создания курьера
 CREATE_COURIER_EMPTY_FIELDS_MESSAGE = "Недостаточно данных для создания учетной записи"
-CREATE_COURIER_DUPLICATE_MESSAGE = "Этот логин уже используется"
+CREATE_COURIER_DUPLICATE_MESSAGE = "Этот логин уже используется. Попробуйте другой."
 
 # Сообщения об ошибках для ручки логина курьера
 LOGIN_COURIER_EMPTY_FIELDS_MESSAGE = "Недостаточно данных для входа"
