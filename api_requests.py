@@ -6,7 +6,8 @@ from urls import (
     LOGIN_COURIER_URL,
     DELETE_COURIER_URL,
     CREATE_ORDER_URL,
-    GET_ORDERS_URL
+    GET_ORDERS_URL,
+    ACCEPT_ORDER_URL
 )
 
 
@@ -38,3 +39,14 @@ def create_order(order_data):
 def get_orders():
     # Получает список заказов
     return requests.get(GET_ORDERS_URL)
+
+# ===== Дополнительно =====
+
+@allure.step("Отправить запрос на принятие заказа")
+def accept_order(order_id, courier_id=None):
+    # Принимает заказ по id заказа.
+    # courierId передаём в params, как query-параметр.
+    return requests.put(
+        f"{ACCEPT_ORDER_URL}{order_id}",
+        params={"courierId": courier_id}
+    )
