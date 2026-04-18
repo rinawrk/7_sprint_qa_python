@@ -15,13 +15,14 @@ class TestCreateCourier:
 
     @allure.title("Создание курьера с валидными данными")
     def test_create_courier_success(self):
-        # Генерируем нового курьера
+        # Генерируем нового курьера, чтобы логин не повторялся
         courier_data = generate_courier_data()
 
+        # Отправляем запрос на создание курьера
         response = create_courier(courier_data)
         response_body = response.json()
 
-        # После проверки создания удаляем тестового курьера
+        # Логинимся для получения id и удаляем курьера - для очистки тестовых данных
         cleanup_courier(courier_data)
 
         assert response.status_code == 201
@@ -29,15 +30,17 @@ class TestCreateCourier:
 
     @allure.title("Нельзя создать двух одинаковых курьеров")
     def test_create_two_same_couriers_returns_error(self):
-        # Создаём курьера первый раз
+        # Генерируем данные нового курьера
         courier_data = generate_courier_data()
+
+        # Отправляем первый запрос на создание курьера
         create_courier(courier_data)
 
-        # Повторно отправляем те же данные
+        # Повторно отправляем запрос с теми же данными
         response = create_courier(courier_data)
         response_body = response.json()
 
-        # Удаляем первого созданного курьера
+        # Логинимся и удаляем первого созданного курьера для очистки тестовых данных
         cleanup_courier(courier_data)
 
         assert response.status_code == 409
@@ -46,13 +49,15 @@ class TestCreateCourier:
     @allure.title("Нельзя создать курьера без обязательного поля")
     @pytest.mark.parametrize("missing_field", ["login", "password"])
     def test_create_courier_without_required_field_returns_error(self, missing_field):
-        # Генерируем валидные данные и удаляем из них одно обязательное поле (убираю ключ, а не передаю пустое поле)
+        # Генерируем валидные данные курьера
         courier_data = generate_courier_data()
+
+        # Удаляем одно обязательное поле из тела запроса
         courier_data.pop(missing_field)
 
+        # Отправляем запрос на создание курьера с неполными данными
         response = create_courier(courier_data)
         response_body = response.json()
 
         assert response.status_code == 400
         assert response_body["message"] == CREATE_COURIER_EMPTY_FIELDS_MESSAGE
-        
