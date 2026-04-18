@@ -9,3 +9,8 @@ DELETE_COURIER_URL = f"{BASE_URL}/courier/"
 # Ручки заказа
 CREATE_ORDER_URL = f"{BASE_URL}/orders"
 GET_ORDERS_URL = f"{BASE_URL}/orders"
+
+# ===== Дополнительно =====
+
+# Ручка принять заказ
+ACCEPT_ORDER_URL = f"{BASE_URL}/orders/accept/"
