@@ -5,7 +5,7 @@
 ## Allure-отчёт
 
 Отчёт опубликован через GitHub Pages:  
-[Allure Report]()
+[Allure Report](https://rinawrk.github.io/7_sprint_qa_python/)
 
 ## Описание проекта
 
