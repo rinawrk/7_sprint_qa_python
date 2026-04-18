@@ -53,9 +53,12 @@ def accept_order(order_id, courier_id=None):
     )
 
 @allure.step("Отправить запрос на получение заказа по номеру")
-def get_order_by_track(track):
+def get_order_by_track(track=None):
     # Получает заказ по track
-    # Номер заказа передаём через params, как query-параметр
+    # Если track не передан, отправляем запрос без параметра t
+    if track is None:
+        return requests.get(GET_ORDER_BY_TRACK_URL)
+
     return requests.get(
         GET_ORDER_BY_TRACK_URL,
         params={"t": track}
