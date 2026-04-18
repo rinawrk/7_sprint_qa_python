@@ -14,3 +14,6 @@ GET_ORDERS_URL = f"{BASE_URL}/orders"
 
 # Ручка принять заказ
 ACCEPT_ORDER_URL = f"{BASE_URL}/orders/accept/"
+
+# Ручка получить заказ по номеру
+GET_ORDER_BY_TRACK_URL = f"{BASE_URL}/orders/track"
