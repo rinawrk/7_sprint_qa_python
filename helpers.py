@@ -1,8 +1,9 @@
+import allure
 from faker import Faker
 
 from api_requests import login_courier, delete_courier
 
-# Дополнительно:
+# Для дополнительного задания:
 from api_requests import create_order, get_order_by_track
 from data import ORDER_PAYLOAD
 
@@ -28,8 +29,9 @@ def make_login_data(courier_data):
     }
 
 
+@allure.step("Получить id курьера через логин")
 def get_courier_id(courier_data):
-    # Получает id курьера через логин
+    # Логинимся курьером, чтобы получить его id
     login_data = make_login_data(courier_data)
     response = login_courier(login_data)
     response_body = response.json()
@@ -37,6 +39,7 @@ def get_courier_id(courier_data):
     return response_body.get("id")
 
 
+@allure.step("Удалить созданного курьера после теста")
 def cleanup_courier(courier_data):
     # Получаем id через логин и удаляем курьера - очистка после тестов
     courier_id = get_courier_id(courier_data)
@@ -46,8 +49,9 @@ def cleanup_courier(courier_data):
 
 # ===== Дополнительно =====
 
+@allure.step("Создать заказ и получить его id")
 def create_order_and_get_id():
-    # Создаёт заказ и получает его id через track для тестов ручки принятия заказа
+    # Создаём заказ, получаем track, а затем по track достаём id заказа
     order_data = ORDER_PAYLOAD.copy()
     order_data["color"] = ["BLACK"]
 
